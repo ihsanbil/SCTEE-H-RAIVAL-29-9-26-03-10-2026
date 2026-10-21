@@ -1,0 +1,729 @@
+/* ==========================================================
+   STYLE.CSS - SATU CSS UNTUK SEMUA HALAMAN BELAJAR LOOP
+   Gabungan gaya untuk Portal Utama, Pertemuan 1, 2, dan 3.
+   Sangat cocok untuk belajar offline karena tidak memuat
+   font dari internet.
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. PENGATURAN GLOBAL (BERLAKU DI SEMUA HALAMAN)
+   ---------------------------------------------------------- */
+:root {
+    --bg-portal: #f0f7ff;      /* Biru muda lembut untuk latar portal */
+    --bg-while: #f5f6fa;       /* Abu-abu lembut untuk Pertemuan 1 */
+    --bg-for: #fcf3f6;         /* Merah muda lembut untuk Pertemuan 2 */
+    --bg-break: #f0fbf0;       /* Hijau lembut untuk Pertemuan 3 */
+    
+    --text-color: #2f3640;     /* Abu-abu gelap agar teks terbaca jelas */
+    --primary-color: #4a90e2;  /* Biru cerah */
+    --while-color: #ff7675;    /* Merah balon */
+    --for-color: #fd79a8;      /* Pink kue */
+    --break-color: #20bf6b;    /* Hijau mesin permen */
+    
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    --highlight-code: rgba(254, 202, 87, 0.45); /* Warna sorot baris kode aktif */
+}
+
+/* Reset margin dan padding agar tampilan seragam di semua browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Menggunakan font standar bawaan komputer (sans-serif) agar ramah pemula & offline-ready */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    color: var(--text-color);
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+/* Mengatur warna latar belakang khusus untuk masing-masing halaman */
+body.portal-body { background-color: var(--bg-portal); }
+body.while-body { background-color: var(--bg-while); }
+body.for-body { background-color: var(--bg-for); }
+body.break-body { background-color: var(--bg-break); }
+
+/* NAVIGATION BAR (Untuk halaman Pertemuan 1, 2, 3) */
+.nav-bar {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.while-nav { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+.for-nav { background: linear-gradient(135deg, #fd79a8, #e84393); }
+.break-nav { background: linear-gradient(135deg, #20bf6b, #05c46b); }
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    background-color: rgba(255,255,255,0.25);
+    padding: 8px 16px;
+    border-radius: 15px;
+    transition: background-color 0.2s;
+}
+
+.back-link:hover {
+    background-color: rgba(255,255,255,0.35);
+}
+
+.lesson-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* KONTEN UTAMA */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Layout 2 kolom untuk halaman pertemuan */
+.container.grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+}
+
+/* PANEL KIRI (GAME) & KANAN (INFO KODE) */
+.simulator-panel, .info-panel {
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: var(--card-shadow);
+    border: 3px solid #dcdde1;
+}
+
+/* Modifikasi warna border panel agar serasi dengan tema */
+.while-body .simulator-panel, .while-body .info-panel { border-color: #74b9ff; }
+.for-body .simulator-panel, .for-body .info-panel { border-color: #ffcbdb; }
+.break-body .simulator-panel, .break-body .info-panel { border-color: #badc58; }
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #718093;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* ----------------------------------------------------------
+   2. GAYA UNTUK PORTAL UTAMA (DASHBOARD)
+   ---------------------------------------------------------- */
+.portal-header {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    color: #fff;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.portal-logo {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.portal-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.portal-subtitle {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Grid Kartu di Dashboard */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #f1f2f6;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #57606f;
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin: 20px 0 10px 0;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.card h2 { font-size: 1.8rem; margin-bottom: 5px; }
+.card h3 { font-size: 1.1rem; color: #7f8c8d; margin-bottom: 15px; }
+.card p { font-size: 0.95rem; color: #7f8c8d; margin-bottom: 25px; flex-grow: 1; }
+
+.card-while { border-top: 8px solid var(--while-color); }
+.card-for { border-top: 8px solid var(--for-color); }
+.card-break { border-top: 8px solid var(--break-color); }
+
+/* Tombol Kartu */
+.card-while .btn-portal { background-color: var(--while-color); }
+.card-for .btn-portal { background-color: #2ed573; }
+.card-break .btn-portal { background-color: #ffa502; }
+
+.btn-portal {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-portal:hover { filter: brightness(0.9); }
+.btn-portal:active { transform: scale(0.95); }
+
+/* Info Mading Box */
+.info-section-portal {
+    background-color: #fff;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: var(--card-shadow);
+    border-left: 8px solid var(--primary-color);
+}
+
+.info-section-portal h2 { color: var(--primary-color); margin-bottom: 15px; }
+.info-section-portal p { font-size: 1.05rem; margin-bottom: 15px; color: #57606f; }
+
+.portal-footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9rem;
+    color: #a4b0be;
+    background-color: #fff;
+    border-top: 1px solid #f1f2f6;
+    margin-top: 50px;
+}
+
+/* ----------------------------------------------------------
+   3. GAYA UMUM ELEMEN KONTROL & TOMBOL PERMAINAN
+   ---------------------------------------------------------- */
+.control-box {
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border: 2px dashed #b2bec3;
+}
+
+/* Setel border putus-putus sesuai tema */
+.while-body .control-box { background-color: #f1f2f6; border-color: #b2bec3; }
+.for-body .control-box { background-color: #fff0f5; border-color: var(--for-color); }
+.break-body .control-box { background-color: #f5fbe6; border-color: var(--break-color); }
+
+.control-box label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+}
+
+.input-group input {
+    width: 100px;
+    padding: 10px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid #ced6e0;
+    text-align: center;
+    font-weight: 700;
+    outline: none;
+}
+
+.while-body .input-group input { color: #487eb0; }
+.for-body .input-group input { color: var(--for-color); border-color: #ffb3d1; }
+
+.input-group input:focus { border-color: currentColor; }
+
+.input-group .unit {
+    margin-left: 10px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #718093;
+}
+
+.tip {
+    display: block;
+    margin-top: 8px;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
+/* Area Tombol Aksi */
+.button-area {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    color: white;
+}
+
+.btn-start {
+    background-color: #2ed573;
+}
+
+.btn-start:hover {
+    background-color: #26af5f;
+}
+
+.btn-reset {
+    background-color: #718093;
+}
+
+.btn-reset:hover {
+    background-color: #5d6a7a;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    background-color: #dcdde1;
+    color: #a4b0be;
+    cursor: not-allowed;
+}
+
+/* Kotak Status Robot */
+.status-box {
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: 600;
+    color: #57606f;
+}
+
+.while-body .status-box { background-color: #f1f2f6; border-left: 5px solid #487eb0; }
+.for-body .status-box { background-color: #fff0f5; border-left: 5px solid var(--for-color); }
+.break-body .status-box { background-color: #f5fbe6; border-left: 5px solid var(--break-color); }
+
+/* Area Visual (Tempat Balon/Kue/Permen) */
+.visual-area {
+    height: 300px;
+    border-radius: 20px;
+    border: 2px solid #dcdde1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.while-body .visual-area {
+    background: radial-gradient(circle, #ffffff 0%, #eef2f7 100%);
+    border-color: #dcdde1;
+}
+
+.for-body .visual-area {
+    background: radial-gradient(circle, #ffffff 0%, #fff0f5 100%);
+    border-color: #ffcbdb;
+    height: 320px;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 30px;
+}
+
+/* ----------------------------------------------------------
+   4. PENJELASAN KODE & CONSOLE MONITOR (KANAN)
+   ---------------------------------------------------------- */
+.materi-box {
+    margin-bottom: 25px;
+}
+
+.while-body .materi-box h2 { color: #487eb0; }
+.for-body .materi-box h2 { color: var(--for-color); }
+.break-body .materi-box h2 { color: var(--break-color); }
+
+.analogi-box {
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+.while-body .analogi-box { background-color: #ffeaa7; border-left: 5px solid #fdcb6e; }
+.for-body .analogi-box { background-color: #fff0f5; border-left: 5px solid var(--for-color); }
+.break-body .analogi-box { background-color: #fff9e6; border-left: 5px solid #f1c40f; }
+
+/* Codebox Editor Simulator */
+.code-box {
+    background-color: #2d3436; /* Hitam gelap ala VS Code */
+    color: #dfe6e9;
+    padding: 20px;
+    border-radius: 20px;
+    /* Font monospace bawaan komputer */
+    font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.code-box h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #636e72;
+    padding-bottom: 8px;
+}
+
+.while-body .code-box h3 { color: #fdcb6e; }
+.for-body .code-box h3 { color: #ffb3d1; }
+.break-body .code-box h3 { color: #badc58; }
+
+.code-box pre {
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+/* Sorot Baris Kode */
+.code-line {
+    display: block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+.code-line.active {
+    background-color: var(--highlight-code);
+    color: #ffeaa7;
+    font-weight: bold;
+}
+
+/* Console Simulator */
+.console-box {
+    background-color: #1e272e;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: Consolas, Monaco, monospace;
+}
+
+.console-box h4 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.while-body .console-box h4 { color: #00d2d3; }
+.for-body .console-box h4 { color: #ff7675; }
+.break-body .console-box h4 { color: #1dd1a1; }
+
+#console-output {
+    font-size: 0.85rem;
+    color: #ffda79;
+    height: 90px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+/* ----------------------------------------------------------
+   5. DETAIL VISUAL SPESIFIK GAME
+   ---------------------------------------------------------- */
+
+/* === GAME 1: BALON WHILE LOOP === */
+.balloon {
+    font-size: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: font-size 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+}
+
+.balloon.danger {
+    animation: shake-balloon 0.2s infinite alternate;
+}
+
+.balloon.pop {
+    animation: pop-balloon 0.2s forwards;
+}
+
+.pump {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    background-color: #487eb0;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* === GAME 2: KUE FOR LOOP === */
+.candle-holder {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 80%;
+    height: 60px;
+    z-index: 10;
+    margin-bottom: -15px;
+}
+
+.candle {
+    font-size: 2.2rem;
+    margin: 0 2px;
+    animation: pop-candle 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    user-select: none;
+}
+
+.cake {
+    width: 250px;
+    height: 100px;
+    background: linear-gradient(to bottom, #fd79a8, #e84393);
+    border-radius: 20px 20px 10px 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border: 4px solid #fff;
+}
+
+.cake-cream {
+    font-size: 1.2rem;
+    position: absolute;
+    top: -12px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cake-body {
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* === GAME 3: MESIN PERMEN BREAK === */
+.conveyor-section {
+    margin-bottom: 25px;
+}
+
+.conveyor-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #57606f;
+}
+
+.belt {
+    display: flex;
+    justify-content: space-between;
+    background: repeating-linear-gradient(
+        45deg,
+        #dfe6e9,
+        #dfe6e9 10px,
+        #b2bec3 10px,
+        #b2bec3 20px
+    );
+    padding: 15px;
+    border-radius: 20px;
+    border: 4px solid #636e72;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.slot {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border: 3px solid #b2bec3;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    user-select: none;
+}
+
+.slot.active {
+    border-color: #fbc531;
+    transform: scale(1.15);
+    box-shadow: 0 0 12px rgba(251, 197, 49, 0.8);
+    background-color: #fffbeb;
+    z-index: 5;
+}
+
+.slot.taken {
+    background-color: #f1f2f6;
+    border-style: dashed;
+    opacity: 0.5;
+}
+
+.slot::after {
+    content: attr(data-index);
+    position: absolute;
+    bottom: -22px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #718093;
+}
+
+.break-body .input-group select {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 2px solid #badc58;
+    background-color: white;
+    font-weight: 600;
+    color: #2f3640;
+    outline: none;
+    cursor: pointer;
+}
+
+.break-body .input-group select:focus {
+    border-color: var(--break-color);
+}
+
+.basket-section {
+    margin-bottom: 25px;
+}
+
+.basket-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #57606f;
+}
+
+.basket {
+    height: 70px;
+    background-color: #f1f2f6;
+    border: 3px solid #badc58;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 8px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.basket-item {
+    font-size: 1.8rem;
+    animation: bounce-in-basket 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ----------------------------------------------------------
+   6. DEKLARASI ANIMASI (KEYFRAMES)
+   ---------------------------------------------------------- */
+
+/* Goyang Balon Pas Panik */
+@keyframes shake-balloon {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(0px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(2px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(2px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* Balon Meletus */
+@keyframes pop-balloon {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.8; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* Lilin Muncul Membal */
+@keyframes pop-candle {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Permen Jatuh ke Keranjang */
+@keyframes bounce-in-basket {
+    0% { transform: translateY(-50px) scale(0.3); opacity: 0; }
+    50% { transform: translateY(10px) scale(1.1); opacity: 0.9; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   7. LAYOUT ATURAN LAYAR KECIL (RESPONSIF)
+   ---------------------------------------------------------- */
+@media (max-width: 850px) {
+    .container.grid-layout {
+        grid-template-columns: 1fr; /* Kolom jadi atas-bawah di HP */
+    }
+}
+
+@media (max-width: 600px) {
+    .portal-header h1 { font-size: 1.8rem; }
+    .portal-subtitle { font-size: 1rem; }
+    .card-grid { grid-template-columns: 1fr; }
+}

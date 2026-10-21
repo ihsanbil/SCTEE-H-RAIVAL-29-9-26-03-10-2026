@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2: Belajar for Loop - Hias Kue Ulang Tahun</title>
+    <!-- Hubungkan ke CSS tunggal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="for-body">
+    <!-- Navigasi Atas: Tema pink (for-nav) -->
+    <div class="nav-bar for-nav">
+        <a href="index.html" class="back-link">🏡 Kembali ke Mading Utama</a>
+        <span class="lesson-title">🎂 Pertemuan 2: for Loop</span>
+    </div>
+
+    <!-- CONTAINER: Membagi halaman menjadi 2 kolom (grid-layout) -->
+    <main class="container grid-layout">
+        
+        <!-- Area Kiri: Game Interaktif (Simulasi Menghias Kue) -->
+        <section class="simulator-panel">
+            <h2>🎂 Hias Kue Ulang Tahun</h2>
+            <p class="description">Kita ingin memasang lilin ulang tahun di atas kue secara otomatis menggunakan kekuatan <strong>for Loop</strong>! 🕯️</p>
+
+            <!-- Pengaturan Jumlah Lilin -->
+            <div class="control-box">
+                <label for="candle-input">Berapa lilin yang ingin kamu pasang? (1 - 10):</label>
+                <div class="input-group">
+                    <input type="number" id="candle-input" value="5" min="1" max="10">
+                    <span class="unit">Lilin 🕯️</span>
+                </div>
+                <small class="tip">💡 Coba masukkan umurmu sekarang! (maksimal 10 agar muat di kue).</small>
+            </div>
+
+            <!-- Visualisasi Kue Ulang Tahun -->
+            <div class="visual-area">
+                <div class="candle-holder" id="candle-holder"></div>
+                <div class="cake">
+                    <div class="cake-cream">🌸 🧁 🌸</div>
+                    <div class="cake-body">HAPPY BIRTHDAY! 🎉</div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="button-area">
+                <button id="btn-decorate" class="btn btn-start">✨ Hias Kue Otomatis</button>
+                <button id="btn-reset" class="btn btn-reset">🔄 Bersihkan Kue</button>
+            </div>
+
+            <!-- Status atau Pesan dari Koki Robot -->
+            <div id="status-box" class="status-box">
+                👨‍🍳 Koki Robot siap menghias kue!
+            </div>
+        </section>
+
+        <!-- Area Kanan: Simulator Kode & Penjelasan Materi -->
+        <section class="info-panel">
+            <!-- Penjelasan Konsep For Loop -->
+            <div class="materi-box">
+                <h2>💡 Teori Santai: Apa itu for?</h2>
+                <p><strong>for Loop</strong> digunakan jika kita sudah tahu pasti <strong>berapa kali</strong> kita ingin mengulang sesuatu.</p>
+                <p>Kalau di <em>while</em> kita harus terus mengecek kondisi, di <em>for</em> kita membuat hitungan dari angka awal sampai angka akhir.</p>
+                <div class="analogi-box">
+                    <strong>Contoh sehari-hari:</strong><br>
+                    <code>Mulai dari lilin <strong>ke-1</strong>, taruh di atas kue, lalu tambah lilinnya sampai lilin <strong>ke-5</strong>. Selesai!</code>
+                </div>
+            </div>
+
+            <!-- Visualisasi Alur Kode saat berjalan (Trace Code) -->
+            <div class="code-box">
+                <h3>🖥️ Kode Penghias Kue:</h3>
+                <pre><code>
+<span id="code-line-1" class="code-line">let jumlahLilin = <span id="code-val-limit">5</span>; // Target lilin</span>
+
+<span id="code-line-2" class="code-line"><strong>for</strong> (let i = 1; i <= jumlahLilin; i++) {</span>
+<span id="code-line-3" class="code-line">    // Taruh 1 lilin di atas kue</span>
+<span id="code-line-4" class="code-line">    taruhLilinDiKue();</span>
+<span id="code-line-5" class="code-line">}</span>
+                </code></pre>
+                <div class="console-box">
+                    <h4>💬 Monitor Koki Robot:</h4>
+                    <div id="console-output">Menunggu instruksi menghias kue...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hubungkan ke JS tunggal -->
+    <script src="script.js"></script>
+</body>
+</html>

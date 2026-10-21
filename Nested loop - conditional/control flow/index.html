@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     MATERI PROJECT : CONTROL FLOW (NESTED LOOPING + CONDITIONAL)
+     JUDUL PROJECT  : Robot Pembuat Taman
+     TARGET MURID   : Anak SD (Sederhana & Interaktif di Web)
+     PENJELASAN     : Menggunakan perulangan bersarang (for di dalam for)
+                      dan percabangan (if-else dengan operator logika)
+     ========================================================= -->
+
+<!-- Tag <html> adalah wadah utama untuk seluruh halaman web -->
+<html>
+
+<!-- Tag <head> berisi informasi halaman web (misal: judul di tab browser) -->
+<head>
+    <!-- Tag <title> untuk memberi nama pada tab browser di bagian atas -->
+    <title>Robot Pembuat Taman</title>
+</head>
+
+<!-- Tag <body> berisi semua tampilan yang bisa dilihat di layar web -->
+<body>
+
+    <!-- Tag <h1> untuk membuat judul besar di halaman web -->
+    <h1>🤖 Robot Pembuat Taman 🌳</h1>
+
+    <!-- =========================
+         BAGIAN 1: TAMAN YANG BENTUKNYA TETAP
+         (posisi bunga ditulis langsung di dalam kode)
+         ========================= -->
+    <h2>Bagian 1: Taman Bentuk Tetap 🌸</h2>
+
+    <!-- Tag <div> adalah kotak kosong tempat kita menaruh hasil taman -->
+    <!-- id="taman" adalah nama penanda kotak ini -->
+    <div id="taman"></div>
+
+    <!-- Tag <hr> membuat garis pemisah antar bagian -->
+    <hr>
+
+    <!-- =========================
+         BAGIAN 2: TAMAN YANG KITA ATUR SENDIRI
+         (bisa diisi langsung di halaman web)
+         ========================= -->
+    <h2>Bagian 2: Taman yang Kita Atur Sendiri 🖐️</h2>
+
+    <!-- Tag <p> untuk membuat teks pertanyaan -->
+    <p>1. Berapa baris taman yang kamu mau? (1 - 10)</p>
+
+    <!-- Tag <input> untuk membuat kotak isian tempat mengetik angka -->
+    <!-- type="number" artinya kotak ini khusus untuk mengetik angka -->
+    <!-- value="5" adalah angka yang sudah terisi saat halaman dibuka -->
+    <input type="number" id="jmlBaris" value="5" min="1" max="10">
+
+    <p>2. Berapa kolom taman yang kamu mau? (1 - 10)</p>
+    <input type="number" id="jmlKolom" value="5" min="1" max="10">
+
+    <p>3. Mau tanam bunga di baris ke berapa?</p>
+    <input type="number" id="barisBunga" value="2" min="1" max="10">
+
+    <p>4. Di kolom ke berapa?</p>
+    <input type="number" id="kolomBunga" value="3" min="1" max="10">
+
+    <!-- Tag <br> untuk memberi jarak turun ke baris baru -->
+    <br><br>
+
+    <!-- Tag <button> untuk membuat tombol yang bisa diklik -->
+    <!-- onclick="buatTaman()" artinya: saat tombol diklik, jalankan perintah buatTaman() -->
+    <button onclick="buatTaman()">Tanam Taman Sekarang 🌱</button>
+
+    <br><br>
+
+    <!-- Tag <div> untuk menampilkan hasil taman yang kita buat sendiri -->
+    <div id="taman2"></div>
+
+    <!-- Tag <script> tempat kita menulis kode JavaScript (otak Robot) -->
+    <script>
+        // =====================================================
+        // MATERI: CONTROL FLOW (NESTED LOOPING + CONDITIONAL)
+        // Project: Robot Pembuat Taman
+        // =====================================================
+
+        // -----------------------------------------------------
+        // BAGIAN 1: Taman Bentuk Tetap
+        // Code ini langsung berjalan saat halaman dibuka
+        // (tidak perlu klik tombol apa pun)
+        // -----------------------------------------------------
+
+        // let taman = "" adalah wadah kosong untuk menyimpan gambar taman
+        // "let" berarti kita membuat variabel (kotak penyimpanan)
+        let taman = "";
+
+        // for (let baris = 1; baris <= 5; baris++) artinya:
+        // "Ulangi pekerjaan ini 5 kali, mulai dari nomor 1 sampai nomor 5"
+        // Variabel baris berisi urutan: 1, 2, 3, 4, 5
+        for (let baris = 1; baris <= 5; baris++) {
+
+            // for (let kolom = 1; kolom <= 5; kolom++) artinya:
+            // Di dalam setiap baris, ulangi juga 5 kali untuk kolom
+            // inilah yang disebut NESTED LOOPING (perulangan di dalam perulangan)
+            for (let kolom = 1; kolom <= 5; kolom++) {
+
+                // if (...) adalah SYARAT / percabangan:
+                // "Jika syarat di dalam kurung ini BENAR, kerjakan bagian ini"
+                // && berarti "DAN" (dua-duanya harus benar)
+                // || berarti "ATAU" (salah satu saja sudah cukup)
+                if (
+                    (baris === 1 && kolom === 1) ||
+                    (baris === 2 && kolom === 3) ||
+                    (baris === 3 && kolom === 5) ||
+                    (baris === 4 && kolom === 4)
+                ) {
+
+                    // Tanam bunga
+                    // += berarti "tambahkan" (tidak menghapus isi yang sudah ada)
+                    taman += "🌸 ";
+
+                } else {
+
+                    // Selain itu, tanam rumput
+                    taman += "🟩 ";
+
+                }
+            }
+
+            // Pindah ke baris berikutnya
+            // <br> adalah perintah untuk membuat baris baru di halaman web
+            taman += "<br>";
+        }
+
+        // Menampilkan taman ke halaman HTML
+        // getElementById("taman") mencari kotak yang kita beri id="taman"
+        // innerHTML berarti "isi ke dalam kotak itu"
+        document.getElementById("taman").innerHTML = taman;
+
+
+        // -----------------------------------------------------
+        // BAGIAN 2: Taman yang Kita Atur Sendiri
+        // Code ini baru berjalan ketika tombol diklik
+        // -----------------------------------------------------
+
+        // function buatTaman() adalah kumpulan perintah yang
+        // hanya berjalan saat tombol "Tanam Taman Sekarang" diklik
+        function buatTaman() {
+
+            // Mengambil angka dari kotak <input id="jmlBaris"> di web
+            // Number(...) mengubah TEKS yang diketik menjadi ANGKA
+            let jmlBaris = Number(document.getElementById("jmlBaris").value);
+
+            // Mengambil angka dari kotak <input id="jmlKolom"> di web
+            let jmlKolom = Number(document.getElementById("jmlKolom").value);
+
+            // Mengambil angka baris bunga dari kotak <input id="barisBunga"> di web
+            let barisBunga = Number(document.getElementById("barisBunga").value);
+
+            // Mengambil angka kolom bunga dari kotak <input id="kolomBunga"> di web
+            let kolomBunga = Number(document.getElementById("kolomBunga").value);
+
+            // Wadah kosong untuk hasil taman yang kita buat sendiri
+            let taman2 = "";
+
+            // LOOP LUAR: membuat baris sebanyak jmlBaris (dari web)
+            for (let baris = 1; baris <= jmlBaris; baris++) {
+
+                // LOOP DALAM: membuat kolom sebanyak jmlKolom (dari web)
+                for (let kolom = 1; kolom <= jmlKolom; kolom++) {
+
+                    // SYARAT: posisi yang dipilih di web sama dengan posisi sekarang
+                    if (baris === barisBunga && kolom === kolomBunga) {
+
+                        // Posisi yang dipilih pengguna -> tanam bunga
+                        taman2 += "🌸 ";
+
+                    } else {
+
+                        // Posisi lain -> tanam rumput
+                        taman2 += "🟩 ";
+
+                    }
+                }
+
+                // Selesai satu baris, pindah ke baris berikutnya
+                taman2 += "<br>";
+            }
+
+            // Menampilkan hasil ke kotak <div id="taman2">
+            document.getElementById("taman2").innerHTML = taman2;
+        }
+    </script>
+
+</body>
+</html>

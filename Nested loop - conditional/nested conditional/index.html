@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     MATERI PROJECT : NESTED CONDITIONAL (IF DI DALAM IF)
+     JUDUL PROJECT  : Robot Penjaga Wahana Taman Bermain
+     TARGET MURID   : Anak SD (Sederhana & Interaktif di Web)
+     PENJELASAN     : Mengecek syarat naik wahana secara bertingkat.
+                      Cek tiket dulu (if luar), lalu cek tinggi badan (if dalam).
+     ========================================================= -->
+
+<!-- Tag <html> adalah wadah utama untuk seluruh halaman web -->
+<html>
+
+<!-- Tag <head> berisi informasi tentang halaman web (seperti judul di tab browser) -->
+<head>
+    <!-- Tag <title> untuk memberi nama pada tab browser di bagian atas -->
+    <title>Robot Penjaga Wahana</title>
+</head>
+
+<!-- Tag <body> berisi semua tampilan yang bisa kita lihat di layar web -->
+<body>
+
+    <!-- Tag <h1> digunakan untuk membuat judul besar di halaman web -->
+    <h1>🤖 Robot Penjaga Wahana 🎢</h1>
+
+    <!-- Tag <p> digunakan untuk membuat teks paragraf / pertanyaan -->
+    <p>1. Apakah kamu punya tiket?</p>
+
+    <!-- Tag <select> untuk membuat kotak pilihan (dropdown) -->
+    <!-- id="tiket" adalah nama penanda agar nanti bisa dibaca oleh JavaScript -->
+    <select id="tiket">
+        <!-- Tag <option> adalah isi pilihan yang bisa dipilih oleh pengguna -->
+        <option value="ya">Ya, Punya Tiket 🎟️</option>
+        <option value="tidak">Tidak Punya Tiket ❌</option>
+    </select>
+
+    <!-- Tag <p> untuk pertanyaan kedua -->
+    <p>2. Berapa tinggi badan kamu? (cm)</p>
+
+    <!-- Tag <input> untuk membuat kotak isian tempat kita mengetik -->
+    <!-- type="number" artinya kotak ini khusus untuk mengetik angka -->
+    <!-- id="tinggi" adalah nama penanda kotak ini agar bisa diambil oleh JavaScript -->
+    <!-- value="125" adalah angka yang sudah terisi saat halaman dibuka (biar tidak kosong) -->
+    <input type="number" id="tinggi" value="125">
+
+    <!-- Tag <br> berfungsi untuk memberi jarak turun ke baris baru (Enter) -->
+    <br><br>
+
+    <!-- Tag <button> untuk membuat tombol yang bisa diklik -->
+    <!-- onclick="cekWahana()" artinya: saat tombol diklik, jalankan perintah cekWahana() di JavaScript -->
+    <button onclick="cekWahana()">Cek Boleh Naik atau Tidak 🔍</button>
+
+    <br><br>
+
+    <!-- Tag <div> adalah kotak kosong tempat Robot menampilkan jawaban nanti -->
+    <!-- id="hasil" adalah nama penanda kotak ini -->
+    <div id="hasil"></div>
+
+
+    <!-- Tag <script> adalah tempat kita menulis kode pemrograman JavaScript (otak dari Robot) -->
+    <script>
+        // =====================================================
+        // MATERI: NESTED CONDITIONAL (IF DI DALAM IF)
+        // Project: Robot Penjaga Wahana
+        // =====================================================
+
+        // function cekWahana() adalah kumpulan perintah yang baru akan berjalan
+        // ketika tombol di halaman web diklik oleh pengguna
+        function cekWahana() {
+
+            // Mengambil pilihan tiket ("ya" atau "tidak") dari kotak <select id="tiket"> di web
+            let punyaTiket = document.getElementById("tiket").value;
+
+            // Mengambil angka tinggi badan yang diketik di kotak <input id="tinggi"> di web
+            // Number(...) dipakai agar angka yang diketik berubah dari TEKS menjadi ANGKA,
+            // supaya bisa dibandingkan dengan tanda ">= 120"
+            let tinggiBadan = Number(document.getElementById("tinggi").value);
+
+            // Variabel kosong untuk menyimpan kalimat jawaban dari Robot
+            let pesan = "";
+
+            // =================================================
+            // MULAI NESTED CONDITIONAL (IF DI DALAM IF)
+            // =================================================
+
+            // IF LUAR (Pemeriksaan Pertama):
+            // Robot mengecek dulu: Apakah pengunjung punya tiket?
+            if (punyaTiket === "ya") {
+
+                // Jika punya tiket, Robot mencatat bahwa tiket ditemukan
+                // "<br>" digunakan agar kalimat berikutnya pindah ke baris bawah
+                pesan += "✅ Tiket ditemukan!<br>";
+
+                // IF DALAM / NESTED (Pemeriksaan Kedua di dalam Pemeriksaan Pertama):
+                // Karena sudah punya tiket, sekarang Robot lanjut mengecek:
+                // Apakah tinggi badannya 120 cm atau lebih?
+                if (tinggiBadan >= 120) {
+
+                    // Jika punya tiket DAN tinggi badan cukup (120 cm ke atas)
+                    pesan += "🎉 Tinggi kamu " + tinggiBadan + " cm (Cukup). Silakan naik wahana! 🎢";
+
+                } else {
+
+                    // Jika punya tiket TAPI tinggi badan kurang dari 120 cm
+                    pesan += "⚠️ Maaf, tinggi kamu " + tinggiBadan + " cm. Belum cukup untuk naik wahana (Minimal 120 cm).";
+
+                }
+
+            } else {
+
+                // Bagian else dari IF LUAR:
+                // Jika dari awal memilih "Tidak Punya Tiket", Robot langsung menolak tanpa perlu cek tinggi badan
+                pesan += "❌ Maaf, kamu harus membeli tiket terlebih dahulu! 🎟️";
+
+            }
+
+            // Menampilkan kalimat jawaban Robot (pesan) ke dalam <div id="hasil"> di halaman web
+            document.getElementById("hasil").innerHTML = pesan;
+        }
+    </script>
+
+</body>
+</html>
+

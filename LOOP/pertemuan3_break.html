@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 3: Belajar Break - Mesin Pengumpul Permen</title>
+    <!-- Hubungkan ke CSS tunggal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="break-body">
+    <!-- Navigasi Atas: Tema hijau (break-nav) -->
+    <div class="nav-bar break-nav">
+        <a href="index.html" class="back-link">🏡 Kembali ke Mading Utama</a>
+        <span class="lesson-title">🍬 Pertemuan 3: Perintah Break</span>
+    </div>
+
+    <!-- CONTAINER: Membagi halaman menjadi 2 kolom (grid-layout) -->
+    <main class="container grid-layout">
+        
+        <!-- Area Kiri: Game Interaktif (Simulasi Mesin Permen) -->
+        <section class="simulator-panel">
+            <h2>🍬 Mesin Pengumpul Permen</h2>
+            <p class="description">Robot ini bertugas mengumpulkan 6 permen di ban berjalan. Tapi hati-hati, jika robot mengambil <strong>BOM (💣)</strong>, robot bisa rusak! Kita harus memakai perintah <strong>break</strong> untuk menghentikan robot seketika jika ada bom.</p>
+
+            <!-- Pengaturan Posisi Bom -->
+            <div class="control-box">
+                <label for="bomb-position">Di permen nomor berapa kita letakkan bom? 💣</label>
+                <div class="input-group">
+                    <select id="bomb-position">
+                        <option value="3">Permen ke-3 (Tengah)</option>
+                        <option value="1">Permen ke-1 (Paling Depan)</option>
+                        <option value="5">Permen ke-5 (Hampir Selesai)</option>
+                        <option value="none">Tidak Ada Bom (Aman Semua)</option>
+                    </select>
+                </div>
+                <small class="tip">💡 Coba ganti posisi bom untuk melihat kapan robot akan berhenti mendadak.</small>
+            </div>
+
+            <!-- Ban Berjalan Permen (Conveyor Belt) -->
+            <div class="conveyor-section">
+                <h3>Ban Berjalan Permen:</h3>
+                <div class="belt" id="belt-container">
+                    <!-- Slot permen dimasukkan oleh JS -->
+                </div>
+            </div>
+
+            <!-- Keranjang Permen Hasil Pengumpulan -->
+            <div class="basket-section">
+                <h3>🧺 Keranjang Hasil Pengumpulan:</h3>
+                <div class="basket" id="basket-container">
+                    <!-- Hasil dimasukkan oleh JS -->
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="button-area">
+                <button id="btn-start-machine" class="btn btn-start">🚀 Jalankan Mesin</button>
+                <button id="btn-reset-machine" class="btn btn-reset">🔄 Ulangi Dari Awal</button>
+            </div>
+
+            <!-- Status atau Pesan dari Robot -->
+            <div id="status-box" class="status-box">
+                🤖 Robot siap menyisir ban berjalan!
+            </div>
+        </section>
+
+        <!-- Area Kanan: Simulator Kode & Penjelasan Materi -->
+        <section class="info-panel">
+            <!-- Penjelasan Konsep Break -->
+            <div class="materi-box">
+                <h2>💡 Teori Santai: Apa itu Break?</h2>
+                <p><strong>break</strong> dalam bahasa Inggris artinya <strong>istirahat / patah</strong>. Tapi di coding, ini berarti <strong>BERHENTI PAKSA!</strong></p>
+                <p>Perintah <code>break</code> digunakan untuk keluar dari perulangan seketika itu juga, meskipun perulangannya belum selesai.</p>
+                <div class="analogi-box">
+                    <strong>Contoh sehari-hari:</strong><br>
+                    <code>Makan 10 buah bakso. Tapi pada bakso <strong>ke-3</strong> ternyata sangat pedas! Kamu langsung <strong>BERHENTI</strong> makan bakso berikutnya.</code>
+                </div>
+            </div>
+
+            <!-- Visualisasi Alur Kode saat berjalan (Trace Code) -->
+            <div class="code-box">
+                <h3>🖥️ Kode Pengaman Robot:</h3>
+                <pre><code>
+<span id="code-line-1" class="code-line">for (let i = 1; i <= 6; i++) {</span>
+<span id="code-line-2" class="code-line">    let item = periksaPermenKe(i);</span>
+<span id="code-line-3" class="code-line">    </span>
+<span id="code-line-4" class="code-line">    <strong>if</strong> (item == "💣") {</span>
+<span id="code-line-5" class="code-line">        print("Awas Bom! Berhenti!");</span>
+<span id="code-line-6" class="code-line">        <strong>break;</strong> // Lompat keluar dari loop!</span>
+<span id="code-line-7" class="code-line">    }</span>
+<span id="code-line-8" class="code-line">    </span>
+<span id="code-line-9" class="code-line">    taruhDiKeranjang(item);</span>
+<span id="code-line-10" class="code-line">}</span>
+                </code></pre>
+                <div class="console-box">
+                    <h4>💬 Monitor Robot Cerdas:</h4>
+                    <div id="console-output">Menunggu mesin dihidupkan...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hubungkan ke JS tunggal -->
+    <script src="script.js"></script>
+</body>
+</html>

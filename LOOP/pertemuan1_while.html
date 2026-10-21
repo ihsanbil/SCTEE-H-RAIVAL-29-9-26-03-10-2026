@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1: Belajar while Loop - Pompa Balon</title>
+    <!-- Hubungkan ke CSS tunggal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="while-body">
+    <!-- Navigasi Atas: Tema biru (while-nav) -->
+    <div class="nav-bar while-nav">
+        <a href="index.html" class="back-link">🏡 Kembali ke Mading Utama</a>
+        <span class="lesson-title">🎈 Pertemuan 1: while Loop</span>
+    </div>
+
+    <!-- CONTAINER: Membagi halaman menjadi 2 kolom di layar komputer (grid-layout) -->
+    <main class="container grid-layout">
+        
+        <!-- Area Kiri: Game Interaktif (Simulasi Pompa Balon) -->
+        <section class="simulator-panel">
+            <h2>🎈 Pompa Balon Otomatis</h2>
+            <p class="description">Kita ingin memompa balon secara otomatis menggunakan robot pompa. 
+            Tapi hati-hati, balon akan meletus jika ukurannya lebih dari <strong>220 px</strong>! 💥</p>
+
+            <!-- Pengaturan Batas Aman -->
+            <div class="control-box">
+                <label for="limit-input">Setel Batas Pompa Aman (px):</label>
+                <div class="input-group">
+                    <input type="number" id="limit-input" value="180" min="50" max="300">
+                    <span class="unit">px</span>
+                </div>
+                <small class="tip">💡 Coba masukkan 180 (Aman) atau 250 (Bisa meletus!).</small>
+            </div>
+
+            <!-- Visualisasi Balon dan Pompa -->
+            <div class="visual-area">
+                <div id="balloon" class="balloon">🎈</div>
+                <div class="pump">💨 ⛽ Pompa Robot</div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="button-area">
+                <button id="btn-pump" class="btn btn-start">▶️ Mulai Pompa Otomatis</button>
+                <button id="btn-reset" class="btn btn-reset">🔄 Ulangi dari Awal</button>
+            </div>
+
+            <!-- Status atau Pesan dari Robot -->
+            <div id="status-box" class="status-box">
+                🤖 Robot siap menerima perintah!
+            </div>
+        </section>
+
+        <!-- Area Kanan: Simulator Kode & Penjelasan Materi -->
+        <section class="info-panel">
+            <!-- Penjelasan Konsep While Loop -->
+            <div class="materi-box">
+                <h2>💡 Teori Santai: Apa itu while?</h2>
+                <p><strong>while</strong> dalam bahasa Inggris artinya <strong>selama</strong>.</p>
+                <p>Di komputer, <code>while loop</code> digunakan untuk mengulang sesuatu <em>selama syaratnya terpenuhi</em>.</p>
+                <div class="analogi-box">
+                    <strong>Contoh sehari-hari:</strong><br>
+                    <code><strong>SELAMA</strong> piring belum bersih, <strong>MAKA</strong> gosok terus piringnya!</code>
+                </div>
+            </div>
+
+            <!-- Visualisasi Alur Kode saat berjalan (Trace Code) -->
+            <div class="code-box">
+                <h3>🖥️ Kode di dalam Robot Pompa:</h3>
+                <pre><code>
+<span id="code-line-1" class="code-line">let ukuranBalon = 80; // Ukuran awal balon</span>
+<span id="code-line-2" class="code-line">let batasAman = <span id="code-val-limit">180</span>;  // Batas dari kamu</span>
+
+<span id="code-line-3" class="code-line"><strong>while</strong> (ukuranBalon < batasAman) {</span>
+<span id="code-line-4" class="code-line">    // Tambah ukuran balon sebesar 20px</span>
+<span id="code-line-5" class="code-line">    ukuranBalon = ukuranBalon + 20;</span>
+<span id="code-line-6" class="code-line">}</span>
+                </code></pre>
+                <div class="console-box">
+                    <h4>💬 Monitor Robot:</h4>
+                    <div id="console-output">Menunggu robot dinyalakan...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hubungkan ke JS tunggal -->
+    <script src="script.js"></script>
+</body>
+</html>
