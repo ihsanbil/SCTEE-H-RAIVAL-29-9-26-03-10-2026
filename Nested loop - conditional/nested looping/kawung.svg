@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Satu cap motif kawung: 4 daun yang mengarah ke sudut -->
+  <!-- Gambar satu cap batik kawung: 4 daun ke arah sudut -->
   <defs>
     <g id="daun">
       <ellipse cx="19" cy="19" rx="25" ry="14" transform="rotate(45 19 19)" fill="#1f4aa0"/>
@@ -10,7 +10,6 @@
   <use href="#daun" transform="rotate(90 50 50)"/>
   <use href="#daun" transform="rotate(180 50 50)"/>
   <use href="#daun" transform="rotate(270 50 50)"/>
-  <!-- Potongan kecil di tepi, menyatu dengan cap di sebelahnya -->
   <g fill="#1f4aa0">
     <path d="M50 -7 57 0 50 7 43 0Z"/>
     <path d="M50 93 57 100 50 107 43 100Z"/>

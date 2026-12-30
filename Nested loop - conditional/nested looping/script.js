@@ -1,110 +1,64 @@
-// =====================================================
-// MATERI : NESTED LOOPING (LOOP DI DALAM LOOP)
-// Project: Cap Batik
-// =====================================================
+// NESTED LOOP = loop di dalam loop
+//
+// Loop luar  -> pindah baris
+// Loop dalam -> mencap di baris itu
+//
+// Loop dalam harus selesai dulu, baru pindah baris.
 
 
-// -----------------------------------------------------
-// BAGIAN 1: KODE UTAMA (ini yang kita pelajari)
-// Berjalan saat tombol "Mulai mencap" diklik.
-// -----------------------------------------------------
-
+// function = kumpulan perintah. Ini berjalan saat tombol diklik
 async function mulaiMencap() {
 
-    // Ambil angka dari halaman web, lalu siapkan kain kosong
-    let jumlahBaris = Number(ambil("jumlahBaris").value);
-    let jumlahKolom = Number(ambil("jumlahKolom").value);
-    let jumlahCap = 0;
+    // let = membuat kotak untuk menyimpan sesuatu
+    // getElementById = mencari kotak di halaman web
+    let kain = document.getElementById("kain");
+    let tombol = document.getElementById("tombol");
+    let hasil = document.getElementById("hasil");
 
-    siapkanKain();
-    kunciTombol(true);
+    // Number = mengubah tulisan menjadi angka
+    let jumlahBaris = Number(document.getElementById("jumlahBaris").value);
+    let jumlahKolom = Number(document.getElementById("jumlahKolom").value);
 
-    // LOOP LUAR: mengurus baris
+    let jumlahCap = 0;         // belum ada cap
+    kain.innerHTML = "";       // kosongkan kain
+    hasil.innerHTML = "";      // kosongkan tulisan hasil
+    tombol.disabled = true;    // kunci tombol
+
+    // LOOP LUAR: baris 1, 2, 3, ...
     for (let baris = 1; baris <= jumlahBaris; baris++) {
 
-        barisBaru(baris);
+        // Tulis nomor baris
+        kain.innerHTML += "<b>" + baris + "</b>";
 
-        // LOOP DALAM: mengurus cap di baris ini.
-        // Loop ini harus selesai dulu, baru loop luar maju.
+        // LOOP DALAM: cap 1, 2, 3, ... (mulai lagi dari 1 di setiap baris)
         for (let kolom = 1; kolom <= jumlahKolom; kolom++) {
 
-            cap(kolom);
-            jumlahCap++;          // hitungan cap bertambah 1
+            // Tekan satu cap di kain
+            kain.innerHTML += "<span>" + kolom + "</span>";
 
-            await tunggu(400);    // berhenti sebentar supaya terlihat mata
+            // Hitungan cap tambah 1
+            jumlahCap++;
+
+            // Tunggu sebentar supaya terlihat
+            await tunggu();
         }
+
+        // Satu baris selesai, pindah ke bawah
+        kain.innerHTML += "<br>";
     }
 
-    ambil("hasil").textContent = "Selesai! Ada " + jumlahCap + " cap di kain.";
-    kunciTombol(false);
+    hasil.innerHTML = "Selesai! Ada " + jumlahCap + " cap.";
+    tombol.disabled = false;   // buka kunci tombol
 }
 
 
-// -----------------------------------------------------
-// BAGIAN 2: PERINTAH BANTUAN
-// Dipakai oleh kode utama di atas untuk menggambar.
-// Tidak perlu dihafal.
-// -----------------------------------------------------
-
-// Mengambil satu bagian halaman berdasarkan id-nya
-function ambil(id) {
-    return document.getElementById(id);
+// Perintah untuk menunggu. 1000 = 1 detik
+function tunggu() {
+    return new Promise(lanjut => setTimeout(lanjut, 400));
 }
 
-// Berhenti sebentar. 1000 = 1 detik
-function tunggu(waktu) {
-    return new Promise(function (lanjut) {
-        setTimeout(lanjut, waktu);
-    });
-}
 
-// Membuat satu baris kosong di kain, dengan nomor baris di kiri
-function barisBaru(baris) {
-    let barisKain = document.createElement("div");
-    barisKain.className = "baris";
-    barisKain.innerHTML = "<b>" + baris + "</b>";
-    ambil("kain").append(barisKain);
-
-    ambil("nilaiBaris").textContent = baris;
-}
-
-// Menekan satu cap di baris yang paling bawah
-function cap(kolom) {
-    let gambarCap = document.createElement("span");
-    gambarCap.className = "cap";
-    gambarCap.textContent = kolom;
-    ambil("kain").lastElementChild.append(gambarCap);
-
-    ambil("nilaiKolom").textContent = kolom;
-}
-
-// Mengosongkan kain dan isi variabel di layar
-function siapkanKain() {
-    ambil("kain").innerHTML = "";
-    ambil("hasil").textContent = "Kain masih kosong.";
-    ambil("nilaiBaris").textContent = "-";
-    ambil("nilaiKolom").textContent = "-";
-}
-
-// Mengunci tombol dan penggeser selama komputer sedang mencap
-function kunciTombol(terkunci) {
-    ambil("tombol").disabled = terkunci;
-    ambil("jumlahBaris").disabled = terkunci;
-    ambil("jumlahKolom").disabled = terkunci;
-    if (terkunci) {
-        ambil("hasil").textContent = "Sedang mencap...";
-    }
-}
-
-// Saat penggeser digerakkan, angka di halaman ikut berubah
-function tampilkanAngka() {
-    ambil("angkaBaris").textContent = ambil("jumlahBaris").value;
-    ambil("kodeBaris").textContent = ambil("jumlahBaris").value;
-    ambil("angkaKolom").textContent = ambil("jumlahKolom").value;
-    ambil("kodeKolom").textContent = ambil("jumlahKolom").value;
-    siapkanKain();
-}
-
-ambil("jumlahBaris").addEventListener("input", tampilkanAngka);
-ambil("jumlahKolom").addEventListener("input", tampilkanAngka);
-tampilkanAngka();
+// COBA:
+// 1. Buat 4 baris isi 6 cap. Tebak dulu, ada berapa cap?
+// 2. Ganti "kolom <= jumlahKolom" menjadi "kolom <= baris".
+//    Bentuk apa yang muncul?

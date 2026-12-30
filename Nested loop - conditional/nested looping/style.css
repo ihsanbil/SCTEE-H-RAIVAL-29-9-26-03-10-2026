@@ -1,152 +1,81 @@
-/* Andika: huruf yang dirancang untuk anak yang sedang belajar membaca.
-   Disimpan di folder font supaya halaman tetap jalan tanpa internet. */
-@font-face {
-    font-family: "Andika";
-    src: url("font/andika-latin-400-normal.woff2") format("woff2");
-    font-weight: 400;
-}
-@font-face {
-    font-family: "Andika";
-    src: url("font/andika-latin-700-normal.woff2") format("woff2");
-    font-weight: 700;
-}
+/* STYLE = mengatur warna, ukuran, dan letak */
 
-/* Warna punya arti: merah = loop luar, biru = loop dalam */
-:root {
-    --kunyit: #f8cb4a;
-    --kain: #ffffff;
-    --merah: #a31621;
-    --biru: #1f4aa0;
-    --tinta: #1c2340;
-}
-
+/* Ukuran kotak sudah termasuk jarak di dalamnya */
 * { box-sizing: border-box; }
 
+/* Seluruh halaman */
 body {
-    margin: 0 auto;
-    max-width: 1140px;
-    padding: 32px 24px 64px;
-    background: var(--kunyit);
-    color: var(--tinta);
-    font: 400 1.125rem/1.6 "Andika", "Trebuchet MS", sans-serif;
+    max-width: 620px;        /* lebar halaman */
+    margin: auto;            /* taruh di tengah */
+    padding: 20px;           /* jarak dari tepi */
+    background: #f8cb4a;     /* latar kuning */
+    color: #1c2340;          /* tulisan gelap */
+    font-family: "Trebuchet MS", Verdana, sans-serif;   /* jenis huruf */
+    font-size: 18px;         /* ukuran huruf */
 }
 
-h1, h2 { line-height: 1.15; margin: 0; }
-h1 { font-size: 3.25rem; }
-h2 { font-size: 1.6rem; margin-top: 48px; }
+/* Judul */
+h1 { font-size: 44px; margin: 0 0 16px; }
 
-header p { max-width: 62ch; margin: 8px 0 28px; }
+/* Merah = loop luar, biru = loop dalam */
+.merah { color: #a31621; }
+.biru  { color: #1f4aa0; }
 
-.luar  { color: var(--merah); }
-.dalam { color: var(--biru); }
-
-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 430px;
-    gap: 40px;
-    align-items: start;
+/* Kain */
+#kain {
+    background: white;       /* kain putih */
+    aspect-ratio: 8.5 / 6;   /* muat 8 cap ke samping, 6 baris ke bawah */
+    line-height: 0;          /* antarbaris tidak ada jarak */
 }
 
-/* ---------- Kain ---------- */
-.kain {
-    /* Lebar kain = 8 cap + pinggiran merah selebar setengah cap. Tinggi = 6 cap */
-    --ukuran-cap: calc(100% / 8.5);
-    background: var(--kain);
-    aspect-ratio: 8.5 / 6;
+/* Nomor baris dan cap */
+#kain b, #kain span {
+    display: inline-grid;    /* berjajar ke samping */
+    place-items: center;     /* angka di tengah */
+    vertical-align: top;     /* rata atas */
+    font-size: 15px;
+    font-weight: bold;       /* angka tebal */
 }
 
-.baris { display: flex; }
-
-.baris b {
-    flex: 0 0 calc(var(--ukuran-cap) / 2);
-    display: grid;
-    place-items: center;
-    background: var(--merah);
-    color: #fff;
+/* Nomor baris: kotak merah */
+#kain b {
+    width: 5.88%;
+    aspect-ratio: 1 / 2;
+    background: #a31621;
+    color: white;
 }
 
-.cap {
-    flex: 0 0 var(--ukuran-cap);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
+/* Cap: gambar batik */
+#kain span {
+    width: 11.76%;
+    aspect-ratio: 1 / 1;
     background: url("kawung.svg") center / 100% 100%;
-    color: var(--biru);
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1;
-    animation: tekan 0.18s ease-out;
+    color: #1f4aa0;
 }
 
-@keyframes tekan {
-    from { transform: scale(1.35); opacity: 0.4; }
-}
+/* Tulisan di atas penggeser */
+p { margin: 16px 0 4px; }
+p b { font-size: 24px; }
 
-.hasil { margin: 12px 0 0; font-size: 1.25rem; font-weight: 700; }
+/* Penggeser */
+input { width: 100%; height: 28px; margin: 0; accent-color: currentColor; }
 
-/* ---------- Pengatur dan kode ---------- */
-.panel label { display: block; }
-.panel label b { font-size: 1.5rem; }
-
-input[type="range"] {
-    display: block;
-    width: 100%;
-    height: 32px;
-    margin: 0 0 12px;
-    accent-color: currentColor;
-}
-
+/* Tombol */
 button {
     width: 100%;
-    padding: 12px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--tinta);
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-button:hover { background: var(--biru); }
-button:disabled { background: #6b6547; cursor: wait; }
-
-:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-
-code { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; font-size: 0.92em; white-space: nowrap; }
-pre code { font-size: 1em; white-space: pre; }
-
-pre {
-    margin: 20px 0 0;
+    margin-top: 20px;
     padding: 14px;
-    background: var(--kain);
-    overflow-x: auto;
-    font-size: 0.92rem;
-    line-height: 1.7;
+    border: none;            /* tanpa garis tepi */
+    border-radius: 6px;      /* sudut membulat */
+    background: #1c2340;
+    color: white;
+    font: inherit;           /* huruf sama dengan halaman */
+    font-weight: bold;
+    cursor: pointer;         /* mouse jadi gambar tangan */
 }
 
-.isi-variabel { display: grid; grid-template-columns: 1fr 1fr; }
-.isi-variabel p { margin: 12px 0 0; }
-.isi-variabel b { font-size: 2.75rem; line-height: 1; margin-left: 8px; }
+/* Tombol saat dikunci */
+button:disabled { background: #6b6547; }
 
-/* ---------- Penjelasan ---------- */
-article { max-width: 66ch; }
-article p { margin: 12px 0 0; }
-
-details { margin-top: 12px; }
-summary { cursor: pointer; font-weight: 700; padding-left: 1.1em; text-indent: -1.1em; }
-details p { margin: 4px 0 0 1.1em; }
-
-@media (max-width: 900px) {
-    main { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-}
-
-@media (max-width: 480px) {
-    body { padding: 20px 16px 48px; }
-    h1 { font-size: 2.5rem; }
-    .cap { font-size: 0.75rem; }
-    pre { font-size: 0.72rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .cap { animation: none; }
-}
+/* Tulisan hasil */
+#hasil { font-size: 22px; font-weight: bold; }
