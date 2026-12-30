@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     MATERI PROJECT : NESTED LOOPING (LOOP DI DALAM LOOP)
+     JUDUL PROJECT  : Cap Batik
+     TARGET MURID   : Kelas 5 SD
+     PENJELASAN     : Loop luar mengurus baris kain.
+                      Loop dalam mengurus cap di setiap baris.
+     ISI FOLDER     : index.html (isi halaman), style.css (tampilan),
+                      script.js (kode loop), kawung.svg (gambar cap)
+     ========================================================= -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cap Batik: Belajar Nested Loop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cap Batik</h1>
+        <p>
+            Pembatik menekan cap ke kain, geser, lalu menekan lagi sampai satu baris penuh.
+            Setelah itu ia pindah ke baris berikutnya. Kita suruh komputer melakukan hal yang sama.
+        </p>
+    </header>
+
+    <main>
+        <!-- KIRI: kain tempat hasil cap muncul (diisi oleh script.js) -->
+        <section class="meja">
+            <div id="kain" class="kain"></div>
+            <p id="hasil" class="hasil" aria-live="polite">Kain masih kosong.</p>
+        </section>
+
+        <!-- KANAN: pengatur jumlah, tombol, dan kode -->
+        <section class="panel">
+            <label class="luar" for="jumlahBaris">Jumlah baris: <b id="angkaBaris">3</b></label>
+            <input class="luar" type="range" id="jumlahBaris" min="1" max="6" value="3">
+
+            <label class="dalam" for="jumlahKolom">Cap di setiap baris: <b id="angkaKolom">5</b></label>
+            <input class="dalam" type="range" id="jumlahKolom" min="1" max="8" value="5">
+
+            <button id="tombol" onclick="mulaiMencap()">Mulai mencap</button>
+
+            <!-- Kode ini sama dengan loop yang ada di script.js -->
+<pre><code><span class="luar">for (let baris = 1; baris &lt;= <b id="kodeBaris">3</b>; baris++) {</span>
+<span class="luar">  barisBaru(baris);</span>
+<span class="dalam">  for (let kolom = 1; kolom &lt;= <b id="kodeKolom">5</b>; kolom++) {</span>
+<span class="dalam">    cap(kolom);</span>
+<span class="dalam">  }</span>
+<span class="luar">}</span></code></pre>
+
+            <!-- Isi variabel saat ini. Perhatikan: kolom berubah cepat, baris berubah pelan -->
+            <div class="isi-variabel">
+                <p class="luar">baris <b id="nilaiBaris">-</b></p>
+                <p class="dalam">kolom <b id="nilaiKolom">-</b></p>
+            </div>
+        </section>
+    </main>
+
+    <article>
+        <h2>Loop di dalam loop</h2>
+        <p>
+            <em>Nested</em> artinya bersarang. Jadi <em>nested loop</em> adalah loop yang
+            berada di dalam loop lain. Di sini ada dua loop, dan tugasnya berbeda:
+        </p>
+        <p><strong class="luar">Loop luar (merah)</strong> membuat baris baru di kain.</p>
+        <p><strong class="dalam">Loop dalam (biru)</strong> menekan cap satu per satu di baris itu.</p>
+        <p>
+            Loop dalam harus selesai dulu, baru loop luar boleh maju ke baris berikutnya.
+            Setiap kali baris baru dimulai, <code>kolom</code> menghitung lagi dari 1.
+            Lihat angka di tengah setiap cap.
+        </p>
+
+        <h2>Tebak dulu, lalu buktikan</h2>
+        <details>
+            <summary>Ada 4 baris, dan setiap baris berisi 6 cap. Berapa cap seluruhnya?</summary>
+            <p>24 cap, karena 4 × 6 = 24. Nested loop bekerja seperti perkalian.</p>
+        </details>
+        <details>
+            <summary>Baris 1 sudah selesai sampai kolom 5. Saat baris 2 dimulai, kolom berisi angka berapa?</summary>
+            <p>Angka 1. Loop dalam dimulai lagi dari awal di setiap baris.</p>
+        </details>
+        <details>
+            <summary>Pesanan datang: tepat 12 cap. Berapa baris dan berapa cap per baris yang bisa kamu pilih?</summary>
+            <p>Ada empat pilihan: 2 baris isi 6, 3 baris isi 4, 4 baris isi 3, atau 6 baris isi 2.</p>
+        </details>
+
+        <h2>Ubah kodenya</h2>
+        <p>
+            Buka <code>script.js</code>, lalu cari loop dalam. Ganti
+            <code>kolom &lt;= jumlahKolom</code> menjadi <code>kolom &lt;= baris</code>.
+            Simpan, muat ulang halaman, dan tekan Mulai mencap. Bentuk apa yang muncul?
+        </p>
+        <details>
+            <summary>Lihat jawabannya</summary>
+            <p>
+                Bentuk tangga. Baris 1 berisi 1 cap, baris 2 berisi 2 cap, baris 3 berisi 3 cap,
+                karena batas loop dalam sekarang mengikuti nomor baris.
+            </p>
+        </details>
+    </article>
+
+    <script src="script.js"></script>
+</body>
+</html>
